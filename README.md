@@ -9,6 +9,7 @@ Plateforme de mise en relation entre clients et prestataires de services au Came
 | Application (PWA) | https://karlkelle1-ctrl.github.io/konekt/ |
 | Politique de confidentialité | https://karlkelle1-ctrl.github.io/konekt/privacy.html |
 | Conditions d'utilisation | https://karlkelle1-ctrl.github.io/konekt/terms.html |
+| Suppression de compte | https://karlkelle1-ctrl.github.io/konekt/delete-account.html |
 | Page de présentation | https://karlkelle1-ctrl.github.io/konekt/landing.html |
 | Application Android | en cours de publication sur le Google Play Store |
 
@@ -35,7 +36,7 @@ Interface bilingue français / anglais.
 | `www/index.html` | Coque HTML et styles |
 | `www/app.js` | Toute la logique applicative |
 | `www/privacy.html`, `www/terms.html` | Documents légaux, requis par le Play Store |
-| `www/delete-account.html` | Page de suppression de compte, requise par le Play Store |
+| `www/delete-account.html` | Page publique de suppression de compte — son URL doit être déclarée dans la Play Console |
 | `www/firebase-messaging-sw.js` | Service worker des notifications push (FCM) |
 | `www/landing.html` | Page de présentation publique, hors application |
 | `android/` | Projet Android généré par Capacitor |
