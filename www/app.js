@@ -905,6 +905,14 @@
       setTimeout(function () { try { translateUI(document.body); } catch (e) { } }, 0);
     }
 
+    function legalLinksHTML() {
+      return `<div style="text-align:center;margin:18px 0 4px;font-size:12px;color:var(--muted)">
+    <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Politique de confidentialité</a>
+    <span style="margin:0 6px">·</span>
+    <a href="terms.html" style="color:var(--muted);text-decoration:underline">Conditions d'utilisation</a>
+  </div>`;
+    }
+
     function langSwitchHTML() {
       return `<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px">
     <button onclick="setLang('fr')" style="padding:6px 10px;border:none;border-radius:10px;background:${APP_LANG === 'fr' ? 'var(--accent)' : 'var(--sand)'};color:#fff;font-size:12px;font-weight:700">FR</button>
@@ -1017,6 +1025,8 @@
       ['Enregistrer', 'Save'],
       ['Sécurité & confidentialité', 'Security & privacy'],
       ['Aide & support', 'Help & support'],
+      ['Politique de confidentialité', 'Privacy policy'],
+      ['Conditions d\'utilisation', 'Terms of use'],
       ['Notifications', 'Notifications'],
       ['Langue', 'Language'],
       ['Langue : Français', 'Language'],
@@ -3129,6 +3139,7 @@ function renderProfile() {
       ${content}
       ${(u.roles && u.roles.length > 1) ? `<button class="btn btn-outline" onclick="showRoleChooser(STATE.user.roles)" style="margin-bottom:10px">🔄 ${t('switch_profile')}</button>` : ``}
       <button class="btn btn-outline" onclick="openAccountDeletionPage()" style="margin-bottom:10px">Supprimer mon compte</button>
+      ${legalLinksHTML()}
       <button class="btn btn-outline" onclick="logout()">${t('logout')}</button>
     </div>`);
         return;
@@ -3145,6 +3156,7 @@ function renderProfile() {
     </div>
     ${(u.roles && u.roles.length > 1) ? `<button class="btn btn-outline" onclick="showRoleChooser(STATE.user.roles)" style="margin-bottom:10px">🔄 ${t('switch_profile')}</button>` : ``}
     <button class="btn btn-outline" onclick="openAccountDeletionPage()" style="margin-bottom:10px">Supprimer mon compte</button>
+      ${legalLinksHTML()}
       <button class="btn btn-outline" onclick="logout()">${t('logout')}</button>
   </div>`);
     }
