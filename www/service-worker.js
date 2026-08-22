@@ -1,12 +1,13 @@
 
-const CACHE_NAME = 'konekt-pwa-v2';
+const CACHE_NAME = 'konekt-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
   './app.js',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {
