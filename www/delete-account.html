@@ -1,119 +1,158 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071428">
-<title>Suppression de compte â€” KoneKt</title>
+<title>Supprimer mon compte — KoneKt</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071428;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-.wrap{max-width:620px;margin:0 auto;padding:24px 18px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.back{border:1px solid #1A3A5A;background:#0D1F35;color:#fff;border-radius:12px;padding:10px 14px;cursor:pointer}
-h1{font-size:24px;margin:0}.card{background:#0D1F35;border:1px solid #1A3A5A;border-radius:18px;padding:20px;margin-bottom:16px}
-.muted{color:#9AB0C9;font-size:13px;line-height:1.6}.warning{background:rgba(212,160,23,.10);border:1px solid rgba(212,160,23,.30);border-radius:14px;padding:14px;color:#F7D77A;font-size:13px;line-height:1.55;margin:16px 0}
-label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}.input{width:100%;padding:13px;border-radius:12px;border:1px solid #1A3A5A;background:#071428;color:#fff;outline:none}
-textarea.input{min-height:110px;resize:vertical}.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:13px;color:#C8DCF0;line-height:1.5}.check input{margin-top:3px}
-button.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(135deg,#1A8A4A,#2952CC);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
-button.primary:disabled{opacity:.55;cursor:not-allowed}.success{display:none;text-align:center}.success .icon{font-size:48px;margin-bottom:10px}
-a{color:#5BB8F5}.email{font-weight:800;color:#5BB8F5;word-break:break-word}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f5;font-family:Arial,sans-serif;color:#171717}
+.wrap{max-width:520px;margin:50px auto;padding:24px}
+.card{background:white;border:1px solid #ddd;border-radius:22px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.07)}
+.logo{font-size:30px;font-weight:900;margin-bottom:8px}
+h1{font-size:24px;margin:8px 0 12px}
+p{line-height:1.55;color:#555}
+label{display:block;font-weight:700;font-size:14px;margin:18px 0 7px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:12px;font-size:15px}
+button{width:100%;padding:15px;border:0;border-radius:13px;background:#f97316;color:white;font-weight:800;font-size:15px;cursor:pointer;margin-top:20px}
+button:disabled{opacity:.5}
+.warning{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:13px;margin:18px 0;font-size:13px;line-height:1.5}
+#msg{margin-top:16px;padding:13px;border-radius:12px;display:none;font-size:14px}
+a{color:#f97316;font-weight:700}
 </style>
 </head>
+
 <body>
-<main class="wrap">
-<div class="top">
-<button class="back" onclick="location.href='index.html'">â† Retour</button>
+<div class="wrap">
+<div class="card">
+<div class="logo">KoneKt</div>
+
 <h1>Suppression de compte</h1>
+
+<p>
+Cette page permet de supprimer votre compte KoneKt sans ouvrir
+l'application.
+</p>
+
+<div class="warning">
+<strong>Attention :</strong> la suppression du compte est une opération
+définitive. Vos informations de profil et les données associées à votre
+compte pourront être supprimées conformément à la politique de
+confidentialité de KoneKt.
 </div>
 
-<section id="form-card" class="card">
-<p class="muted">Vous pouvez demander la suppression de votre compte KoneKt et des donnÃ©es associÃ©es, sous rÃ©serve des donnÃ©es que KoneKt doit conserver pour respecter ses obligations lÃ©gales ou dÃ©fendre ses droits.</p>
-<div id="session-info" class="warning">VÃ©rification de votre session...</div>
-
+<form id="deleteForm">
 <label for="email">Adresse e-mail du compte</label>
-<input id="email" class="input" type="email" readonly>
+<input id="email" type="email" autocomplete="email" required>
 
-<label for="reason">Motif de la demande <span style="font-weight:400;color:#7890B2">(facultatif)</span></label>
-<textarea id="reason" class="input" placeholder="Vous pouvez indiquer la raison de votre demande."></textarea>
+<label for="password">Mot de passe</label>
+<input id="password" type="password" autocomplete="current-password" required>
 
-<div class="check">
-<input id="confirm" type="checkbox">
-<label for="confirm" style="margin:0;font-weight:400">Je confirme demander la suppression de mon compte KoneKt et comprends que cette action peut entraÃ®ner la perte d'accÃ¨s Ã  mes donnÃ©es et fonctionnalitÃ©s.</label>
+<button id="deleteBtn" type="submit">Supprimer définitivement mon compte</button>
+</form>
+
+<div id="msg"></div>
+
+<p style="font-size:13px;margin-top:24px">
+La suppression nécessite une authentification afin d'empêcher un tiers
+de supprimer le compte d'une autre personne.
+</p>
+</div>
 </div>
 
-<button id="submit" class="primary" disabled>Envoyer ma demande de suppression</button>
-<p id="error" class="muted" style="color:#E05555;margin-top:12px"></p>
-</section>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
-<section id="success-card" class="card success">
-<div class="icon">âœ“</div>
-<h2>Demande enregistrÃ©e</h2>
-<p class="muted">Votre demande de suppression a Ã©tÃ© transmise Ã  KoneKt. Elle sera traitÃ©e conformÃ©ment Ã  notre politique de confidentialitÃ©.</p>
-<p class="muted">Pour toute question : <a class="email" href="mailto:konekt.cm@gmail.com">konekt.cm@gmail.com</a></p>
-<button class="primary" onclick="location.href='index.html'">Retour Ã  KoneKt</button>
-</section>
-</main>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={
-apiKey:"AIzaSyCkXKO6i9oOjwJkFqO3QfeucJGc5i5WDbc",
-authDomain:"konekt-788c3.firebaseapp.com",
-projectId:"konekt-788c3",
-storageBucket:"konekt-788c3.firebasestorage.app",
-messagingSenderId:"1044180836092",
-appId:"1:1044180836092:android:30052dbd45705fa42a0179"
+const firebaseConfig = {
+  apiKey: "AIzaSyCkXKO6i9oOjwJkFqO3QfeucJGc5i5WDbc",
+  authDomain: "konekt-788c3.firebaseapp.com",
+  projectId: "konekt-788c3",
+  storageBucket: "konekt-788c3.appspot.com",
+  messagingSenderId: "1044180836092",
+  appId: "1:1044180836092:android:30052dbd45705fa42a0179"
 };
-let auth=null,db=null,currentUser=null;
-try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();}catch(e){}
 
-const emailEl=document.getElementById("email");
-const confirmEl=document.getElementById("confirm");
-const submitEl=document.getElementById("submit");
-const errorEl=document.getElementById("error");
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
 
-confirmEl.addEventListener("change",function(){submitEl.disabled=!this.checked||!currentUser;});
+const form = document.getElementById("deleteForm");
+const btn = document.getElementById("deleteBtn");
+const msg = document.getElementById("msg");
 
-if(auth){
-auth.onAuthStateChanged(function(user){
-currentUser=user||null;
-if(!user){
-document.getElementById("session-info").innerHTML="Vous devez Ãªtre connectÃ© Ã  KoneKt pour envoyer une demande. <a href='index.html'>Retour Ã  l'application</a>.";
-submitEl.disabled=true;
-return;
-}
-emailEl.value=user.email||"";
-document.getElementById("session-info").textContent="Compte connectÃ© : "+(user.email||"");
-submitEl.disabled=!confirmEl.checked;
-});
+function message(text, error=false){
+  msg.style.display="block";
+  msg.style.background=error ? "#fef2f2" : "#f0fdf4";
+  msg.style.color=error ? "#991b1b" : "#166534";
+  msg.textContent=text;
 }
 
-submitEl.addEventListener("click",async function(){
-errorEl.textContent="";
-if(!currentUser){errorEl.textContent="Votre session KoneKt a expirÃ©. Reconnectez-vous.";return;}
-if(!confirmEl.checked)return;
-submitEl.disabled=true;
-submitEl.textContent="Envoi en cours...";
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
 
-try{
-await db.collection("accountDeletionRequests").add({
-uid:currentUser.uid,
-email:currentUser.email||"",
-reason:document.getElementById("reason").value.trim(),
-status:"en_attente",
-requestedAt:firebase.firestore.FieldValue.serverTimestamp(),
-source:"application"
-});
-document.getElementById("form-card").style.display="none";
-document.getElementById("success-card").style.display="block";
-}catch(e){
-console.error(e);
-submitEl.disabled=false;
-submitEl.textContent="Envoyer ma demande de suppression";
-errorEl.innerHTML="La demande n'a pas pu Ãªtre enregistrÃ©e automatiquement. Vous pouvez l'envoyer par e-mail Ã  <a href='mailto:konekt.cm@gmail.com?subject=Demande%20de%20suppression%20de%20compte%20KoneKt'>konekt.cm@gmail.com</a>.";
-}
+  const email=document.getElementById("email").value.trim().toLowerCase();
+  const password=document.getElementById("password").value;
+
+  if(!confirm("Confirmez-vous la suppression définitive de votre compte KoneKt ?")){
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent="Suppression en cours...";
+
+  try{
+    const credential=await auth.signInWithEmailAndPassword(email,password);
+    const user=credential.user;
+
+    if(!user){
+      throw new Error("Compte introuvable.");
+    }
+
+    const uid=user.uid;
+
+    /*
+     * Suppression des données principales du profil.
+     * Les sous-collections éventuelles sont traitées par le backend
+     * lorsque cela est nécessaire.
+     */
+    try{
+      await db.collection("users").doc(uid).delete();
+    }catch(e){
+      console.warn("Profil Firestore non supprimé:",e);
+    }
+
+    await user.delete();
+
+    message("Votre compte KoneKt a été supprimé définitivement.");
+    form.style.display="none";
+
+  }catch(error){
+
+    let text="Impossible de supprimer le compte.";
+
+    if(error.code==="auth/wrong-password" ||
+       error.code==="auth/invalid-credential"){
+      text="Adresse e-mail ou mot de passe incorrect.";
+    }
+    else if(error.code==="auth/user-not-found"){
+      text="Aucun compte KoneKt correspondant n'a été trouvé.";
+    }
+    else if(error.code==="auth/too-many-requests"){
+      text="Trop de tentatives. Réessayez plus tard.";
+    }
+    else if(error.code==="auth/requires-recent-login"){
+      text="Pour votre sécurité, reconnectez-vous puis recommencez la suppression.";
+    }
+
+    message(text,true);
+
+    btn.disabled=false;
+    btn.textContent="Supprimer définitivement mon compte";
+  }
 });
 </script>
+
 </body>
 </html>
