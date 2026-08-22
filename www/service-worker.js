@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'konekt-pwa-v3';
+const CACHE_NAME = 'konekt-pwa-v4';
 const ASSETS = [
   './',
   './index.html',
