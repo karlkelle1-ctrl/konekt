@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(firebase deploy:*)",
+      "Bash(where firebase:*)",
+      "Bash(npx firebase:*)",
+      "Bash(npm --version)",
+      "Bash(npm install:*)",
+      "Bash(firebase:*)",
+      "Bash(git reflog:*)",
+      "Bash(git gc:*)"
+    ]
+  }
+}
