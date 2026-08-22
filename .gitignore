@@ -35,3 +35,8 @@ ios/App.xcworkspace/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Signature Android (ne jamais commiter : cle d'upload Play Store)
+android/keystore.properties
+*.jks
+*.keystore
