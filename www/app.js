@@ -905,6 +905,14 @@
       setTimeout(function () { try { translateUI(document.body); } catch (e) { } }, 0);
     }
 
+    function legalLinksHTML() {
+      return `<div style="text-align:center;margin:18px 0 4px;font-size:12px;color:var(--muted)">
+    <a href="privacy.html" style="color:var(--muted);text-decoration:underline">Politique de confidentialité</a>
+    <span style="margin:0 6px">·</span>
+    <a href="terms.html" style="color:var(--muted);text-decoration:underline">Conditions d'utilisation</a>
+  </div>`;
+    }
+
     function langSwitchHTML() {
       return `<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px">
     <button onclick="setLang('fr')" style="padding:6px 10px;border:none;border-radius:10px;background:${APP_LANG === 'fr' ? 'var(--accent)' : 'var(--sand)'};color:#fff;font-size:12px;font-weight:700">FR</button>
@@ -1017,6 +1025,8 @@
       ['Enregistrer', 'Save'],
       ['Sécurité & confidentialité', 'Security & privacy'],
       ['Aide & support', 'Help & support'],
+      ['Politique de confidentialité', 'Privacy policy'],
+      ['Conditions d\'utilisation', 'Terms of use'],
       ['Notifications', 'Notifications'],
       ['Langue', 'Language'],
       ['Langue : Français', 'Language'],
@@ -3100,6 +3110,7 @@
       </div>
       ${content}
       ${(u.roles && u.roles.length > 1) ? `<button class="btn btn-outline" onclick="showRoleChooser(STATE.user.roles)" style="margin-bottom:10px">🔄 ${t('switch_profile')}</button>` : ``}
+      ${legalLinksHTML()}
       <button class="btn btn-outline" onclick="logout()">${t('logout')}</button>
     </div>`);
         return;
@@ -3115,6 +3126,7 @@
       ${[{ i: '👤', l: 'Modifier mon profil', fn: 'editProfile()' }, { i: '🔔', l: 'Notifications', fn: 'showToast(\'Notifications activées ✓\')' }, { i: '🌐', l: APP_LANG === 'en' ? 'Language' : 'Langue', fn: 'showLanguageModal()' }, { i: '🔒', l: 'Sécurité & confidentialité', fn: 'showSecurityModal()' }, { i: '❓', l: 'Aide & support', fn: 'showToast(\'Support : konekt.cm@gmail.com\')' }].map((item, j, arr) => `<div onclick="${item.fn}" style="display:flex;align-items:center;gap:14px;padding:14px 16px;${j < arr.length - 1 ? 'border-bottom:1px solid var(--border)' : ''}cursor:pointer" onmouseenter="this.style.background='var(--surface)'" onmouseleave="this.style.background=''"><span style="font-size:20px">${item.i}</span><span style="font-size:14px;font-weight:600;flex:1">${item.l}</span><span style="color:var(--muted)">›</span></div>`).join('')}
     </div>
     ${(u.roles && u.roles.length > 1) ? `<button class="btn btn-outline" onclick="showRoleChooser(STATE.user.roles)" style="margin-bottom:10px">🔄 ${t('switch_profile')}</button>` : ``}
+    ${legalLinksHTML()}
     <button class="btn btn-outline" onclick="logout()">${t('logout')}</button>
   </div>`);
     }
